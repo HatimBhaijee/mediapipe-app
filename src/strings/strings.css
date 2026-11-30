@@ -1,0 +1,286 @@
+/* ---------- Air Strings ---------- */
+
+.strings-stage {
+  position: relative;
+  height: calc(100vh - 64px);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.strings-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The camera is drawn on the canvas, so the video itself is kept out of sight. */
+.strings-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Top bar tools */
+
+.strings-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.strings-button,
+.strings-select {
+  height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.strings-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.strings-button:hover,
+.strings-select:hover,
+.strings-select:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.strings-button.recording {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.strings-select {
+  max-width: 220px;
+  padding: 0 34px 0 12px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%230e0e0e' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+/* Start panel */
+
+.strings-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.strings-start-box {
+  max-width: 400px;
+  padding: 40px;
+  background: var(--white);
+}
+
+.strings-start-box h3 {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.strings-start-box p {
+  margin: 16px 0 28px;
+  color: var(--grey);
+  line-height: 1.6;
+}
+
+.strings-start-button {
+  height: 44px;
+  padding: 0 32px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--ink);
+  border-radius: 2px;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: box-shadow 0.2s;
+}
+
+.strings-start-button:hover {
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+/* Current note, top left */
+
+.strings-note {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.strings-note-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 88px;
+  padding: 10px 16px 12px;
+  background: rgba(14, 14, 14, 0.72);
+  color: var(--white);
+  border-left: 2px solid var(--gold);
+  transition: background 0.15s;
+}
+
+.strings-note-button:hover {
+  background: rgba(14, 14, 14, 0.9);
+}
+
+.strings-label,
+.strings-guide h3 {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.strings-note-name {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-light);
+}
+
+.strings-notes {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 46px);
+  gap: 4px;
+  padding: 8px;
+  background: rgba(14, 14, 14, 0.88);
+  animation: strings-fade 0.15s;
+}
+
+.strings-notes button {
+  height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  transition: border-color 0.15s;
+}
+
+.strings-notes button:hover {
+  border-color: var(--gold-light);
+}
+
+.strings-notes button.active {
+  color: var(--ink);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+/* Instructions, bottom left */
+
+.strings-guide {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 310px;
+  padding: 18px 20px 8px;
+  background: rgba(14, 14, 14, 0.8);
+  color: var(--white);
+  animation: strings-fade 0.2s;
+}
+
+.strings-guide dl {
+  margin-top: 14px;
+}
+
+.strings-guide {
+  max-height: calc(100% - 140px);
+  overflow-y: auto;
+}
+
+/* The finger-count note table */
+
+.strings-table {
+  width: 100%;
+  margin: 0 0 14px;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: center;
+}
+
+.strings-table th,
+.strings-table td {
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.strings-table th {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.strings-table td {
+  font-weight: 600;
+  color: var(--white);
+}
+
+.strings-table td.active {
+  color: var(--ink);
+  background: var(--gold-light);
+}
+
+.strings-guide dl div {
+  margin-bottom: 12px;
+}
+
+.strings-guide dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.strings-guide dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@keyframes strings-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .strings-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .strings-select {
+    max-width: 140px;
+  }
+
+  .strings-guide {
+    width: calc(100% - 40px);
+  }
+}

@@ -1,0 +1,18 @@
+# Installed packages and build output (the server makes its own)
+node_modules
+dist
+*.local
+
+# Your own saved recordings and snapshots
+recordings
+
+# Old book cache, replaced by public/books
+books
+
+# Logs and editor files
+logs
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
