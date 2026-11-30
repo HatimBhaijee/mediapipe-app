@@ -1,0 +1,645 @@
+/* ==========================================================
+   Gesture Studio homepage, styled like hatimbhaijee.co.tz.
+   Everything starts with .gs, so the other screens keep their own look.
+   ========================================================== */
+
+.gs {
+  /* Light mode */
+  --gs-bg: #efeee9;
+  --gs-surface: #f8f7f4;
+  --gs-line: #dcdad4;
+  --gs-line-strong: #bdbab2;
+  --gs-navy: #0b1426;
+  --gs-navy-raised: #111d34;
+  --gs-ink: #0a0a0a;
+  --gs-muted: #5c5c5c;
+  --gs-faint: #8f8f8f;
+  --gs-focus: #2563eb;
+  --gs-below-bg: #ebeae6;
+  --gs-below-light: rgba(11, 20, 38, 0.13);
+  --gs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --gs-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --gs-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --gs-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  min-height: 100vh;
+  background: var(--gs-bg);
+  color: var(--gs-ink);
+  font-family: var(--gs-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Dark mode, turned on by the switch in the top bar */
+html[data-theme='dark'] .gs {
+  --gs-bg: #070d1a;
+  --gs-surface: #0d1628;
+  --gs-line: #1d2a42;
+  --gs-line-strong: #2e3d5a;
+  --gs-ink: #ffffff;
+  --gs-muted: #a6afbf;
+  --gs-faint: #6b7791;
+  --gs-focus: #60a5fa;
+  --gs-below-bg: #070d1a;
+  --gs-below-light: rgba(160, 185, 255, 0.08);
+  --gs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html:has(.gs) {
+  scroll-behavior: smooth;
+}
+
+body:has(.gs) {
+  background: #efeee9;
+}
+
+html[data-theme='dark'] body:has(.gs) {
+  background: #070d1a;
+}
+
+/* Short colour fade while switching between light and dark */
+html.theme-fade .gs,
+html.theme-fade .gs *,
+html.theme-fade .gs *::before,
+html.theme-fade .gs *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease !important;
+}
+
+.gs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gs-wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+/* ==========================================================
+   Buttons, with a soft light that follows the cursor
+   ========================================================== */
+.gs-btn {
+  --spot: rgba(0, 0, 0, 0.05);
+  --edge: rgba(0, 0, 0, 0.45);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.gs-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 75%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gs-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), var(--edge), transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gs-btn:hover::before,
+.gs-btn:hover::after {
+  opacity: 1;
+}
+
+.gs-btn:active {
+  opacity: 0.85;
+}
+
+/* White button on the dark band */
+.gs a.gs-btn--light {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #000000;
+}
+
+html[data-theme='dark'] .gs-btn--light {
+  box-shadow: 0 0 22px -10px rgba(255, 255, 255, 0.35);
+}
+
+/* Outlined button in the top bar */
+.gs-btn--ghost,
+.gs a.gs-btn--ghost {
+  background: transparent;
+  border-color: var(--gs-line-strong);
+  color: var(--gs-ink);
+}
+
+.gs-btn--ghost:hover {
+  border-color: var(--gs-ink);
+}
+
+html[data-theme='dark'] .gs-nav .gs-btn--ghost {
+  --spot: rgba(255, 255, 255, 0.1);
+  --edge: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .gs-nav .gs-btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.gs-toggle {
+  width: 38px;
+  padding: 0;
+}
+
+.gs-btn:focus-visible,
+.gs-card:focus-visible,
+.gs-logo:focus-visible {
+  outline: 2px solid var(--gs-focus);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   Top bar: light in light mode, navy in dark mode
+   ========================================================== */
+.gs-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--gs-surface);
+  border-bottom: 1px solid var(--gs-line);
+  color: var(--gs-ink);
+}
+
+html[data-theme='dark'] .gs-nav {
+  background: var(--gs-navy);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.gs-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+}
+
+.gs-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  border-radius: 6px;
+}
+
+.gs-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--gs-navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+html[data-theme='dark'] .gs-logo-mark {
+  background: #ffffff;
+  color: #000000;
+}
+
+.gs-logo-name {
+  font-family: var(--gs-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================
+   Dark band with the title
+   ========================================================== */
+.gs-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--gs-navy);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .gs-hero {
+  border-bottom: 1px solid var(--gs-line);
+}
+
+/* The moving contour lines: dimmer on the left, where the text is */
+.gs-contours {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), #000000 60%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), #000000 60%);
+  animation: gs-fade 1.6s ease both;
+}
+
+.gs-hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 64px;
+  padding-top: 88px;
+  padding-bottom: 96px;
+}
+
+.gs-label {
+  display: inline-block;
+  font-family: var(--gs-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  animation: gs-fade 0.8s ease both;
+}
+
+.gs-title {
+  margin-top: 18px;
+  font-family: var(--gs-display);
+  font-size: clamp(54px, 8vw, 104px);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+/* Each line of the title rises out of a mask */
+.gs-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.gs-line > span {
+  display: inline-block;
+  animation: gs-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gs-line:nth-child(2) > span {
+  color: rgba(255, 255, 255, 0.45);
+  animation-delay: 0.12s;
+}
+
+.gs-lead {
+  margin-top: 28px;
+  max-width: 520px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.gs-actions {
+  margin-top: 32px;
+}
+
+/* Facts box on the right */
+.gs-info {
+  width: 100%;
+  max-width: 380px;
+  justify-self: end;
+  padding: 8px 24px;
+  border-radius: 14px;
+  background: var(--gs-navy-raised);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.gs-info ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gs-info li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gs-info li:last-child {
+  border-bottom: none;
+}
+
+.gs-info li span {
+  font-family: var(--gs-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================
+   Below the title: grain and a soft light under the cursor
+   ========================================================== */
+.gs-below {
+  position: relative;
+  isolation: isolate;
+  background: var(--gs-below-bg);
+}
+
+.gs-below-fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(680px circle at var(--lx, 50%) var(--ly, 300px), var(--gs-below-light), transparent 70%);
+}
+
+.gs-below-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--gs-grain);
+}
+
+.gs-section {
+  padding-top: 80px;
+  padding-bottom: 16px;
+}
+
+.gs-head {
+  margin-bottom: 32px;
+}
+
+.gs-head h2 {
+  font-family: var(--gs-display);
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.gs-head p {
+  margin-top: 8px;
+  color: var(--gs-muted);
+}
+
+/* ==========================================================
+   Tool cards: the border lights up in the card's colour near the cursor
+   ========================================================== */
+.gs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.gs-card {
+  --spot: color-mix(in srgb, var(--c) 7%, transparent);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 28px;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  border: 1px solid var(--gs-line);
+  border-radius: 14px;
+  background: var(--gs-surface);
+  cursor: pointer;
+  animation: gs-fade 0.7s ease both;
+  animation-delay: calc(var(--i, 0) * 80ms + 300ms);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.gs-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gs-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--c), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gs-card:hover {
+  border-color: var(--gs-line-strong);
+}
+
+.gs-card:hover::before,
+.gs-card:hover::after {
+  opacity: 1;
+}
+
+.gs-card:disabled {
+  cursor: wait;
+}
+
+.gs-card-icon {
+  margin-bottom: 10px;
+  color: var(--c);
+}
+
+.gs-card-name {
+  font-family: var(--gs-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--gs-ink);
+}
+
+.gs-card-text {
+  flex: 1;
+  font-size: 14.5px;
+  color: var(--gs-muted);
+}
+
+.gs-card-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-family: var(--gs-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gs-muted);
+  transition: color 0.25s ease;
+}
+
+.gs-card-open svg {
+  transition: transform 0.3s ease;
+}
+
+.gs-card:hover .gs-card-open {
+  color: var(--gs-ink);
+}
+
+.gs-card:hover .gs-card-open svg {
+  transform: translateX(3px);
+}
+
+/* Project colours use their lighter version in dark mode */
+html[data-theme='dark'] .gs-card {
+  --spot: color-mix(in srgb, var(--cl) 9%, transparent);
+}
+
+html[data-theme='dark'] .gs-card-icon {
+  color: var(--cl);
+}
+
+html[data-theme='dark'] .gs-card::before {
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--cl), transparent 70%);
+}
+
+html[data-theme='dark'] .gs-card:hover {
+  box-shadow: 0 0 28px -14px color-mix(in srgb, var(--cl) 60%, transparent);
+}
+
+.gs-message {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--gs-muted);
+}
+
+.gs-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 48px;
+  padding-bottom: 40px;
+  font-family: var(--gs-mono);
+  font-size: 12.5px;
+  color: var(--gs-faint);
+}
+
+/* ==========================================================
+   Animations: fades only, nothing bounces
+   ========================================================== */
+.gs-in {
+  animation: gs-fade 0.9s ease both;
+  animation-delay: calc(var(--d, 0) * 110ms);
+}
+
+@keyframes gs-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gs-reveal {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs *,
+  .gs *::before,
+  .gs *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================
+   Smaller screens
+   ========================================================== */
+@media (max-width: 900px) {
+  .gs-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+
+  .gs-info {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .gs-wrap {
+    padding-inline: 18px;
+  }
+
+  .gs-logo-name {
+    display: none;
+  }
+
+  .gs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gs-footer {
+    flex-direction: column;
+  }
+}
