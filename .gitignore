@@ -7,7 +7,7 @@ dist
 recordings
 
 # Old book cache, replaced by public/books
-books
+/books
 
 # Logs and editor files
 logs
